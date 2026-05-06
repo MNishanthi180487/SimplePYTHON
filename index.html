@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Book Publication</title>
+
+<style>
+
+/* BODY BACKGROUND */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+                url('https://images.unsplash.com/photo-1512820790803-83ca734da794');
+    background-size: cover;
+    background-attachment: fixed;
+    color: white;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.hero h1 {
+    font-size: 40px;
+}
+
+.hero p {
+    font-size: 18px;
+    opacity: 0.8;
+}
+
+.hero button {
+    margin-top: 20px;
+    padding: 12px 20px;
+    background: #ff6f61;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* SECTION */
+section {
+    background: rgba(255,255,255,0.1);
+    margin: 20px;
+    padding: 20px;
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+}
+
+/* CHAPTER GRID */
+.chapters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.chapter {
+    background: rgba(255,255,255,0.2);
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.chapter:hover {
+    transform: scale(1.05);
+    background: #ff6f61;
+}
+
+/* BUTTON */
+button {
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    background: #3498db;
+    color: white;
+    cursor: pointer;
+}
+
+/* CHATBOT */
+#chatbox {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 300px;
+    border-radius: 15px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+    0% {transform: translateY(0);}
+    50% {transform: translateY(-10px);}
+    100% {transform: translateY(0);}
+}
+
+#chatHeader {
+    padding: 10px;
+    text-align: center;
+    font-size: 14px;
+    background: rgba(0,0,0,0.3);
+}
+
+#messages {
+    height: 200px;
+    overflow-y: auto;
+    padding: 10px;
+    background: white;
+    color: black;
+}
+
+#chatbox input {
+    width: 70%;
+    padding: 8px;
+}
+
+#chatbox button {
+    width: 30%;
+}
+
+/* PDF HIDDEN */
+#pdfViewer {
+    display: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+<h1>📘 Discover My Book</h1>
+<p>"A journey of knowledge, crafted for learners and innovators."</p>
+
+<button onclick="showPDF()">Preview Book</button>
+<button onclick="payNow()">Get Full Book ₹50</button>
+</div>
+
+<!-- PDF VIEW -->
+<section id="pdfViewer">
+<h2>Book Preview</h2>
+<iframe src="book.pdf" width="100%" height="400px"></iframe>
+</section>
+
+<!-- CHAPTERS -->
+<section>
+<h2>📑 Book Contents</h2>
+
+<div class="chapters">
+<div class="chapter">Chapter 1<br>Introduction</div>
+<div class="chapter">Chapter 2<br>Basics</div>
+<div class="chapter">Chapter 3<br>Concepts</div>
+<div class="chapter">Chapter 4<br>Applications</div>
+<div class="chapter">Chapter 5<br>Practice</div>
+<div class="chapter">Chapter 6<br>Advanced</div>
+</div>
+
+</section>
+
+<!-- RECOMMEND -->
+<section>
+<h2>🔗 Explore More Books</h2>
+
+<button onclick="openSite('https://www.amazon.in')">Amazon</button>
+<button onclick="openSite('https://www.flipkart.com')">Flipkart</button>
+
+</section>
+
+<!-- IDE -->
+<section>
+<h2>💻 Practice Coding</h2>
+
+<iframe src="https://www.programiz.com/python-programming/online-compiler"
+width="100%" height="500px"></iframe>
+
+</section>
+
+<!-- CHATBOT -->
+<div id="chatbox">
+
+<div id="chatHeader">
+💬 “Books are a uniquely portable magic.” ✨
+</div>
+
+<div id="messages"></div>
+
+<input type="text" id="userInput" placeholder="Ask something...">
+<button onclick="sendMessage()">Send</button>
+
+</div>
+
+<script>
+
+/* SHOW PDF */
+function showPDF() {
+    document.getElementById("pdfViewer").style.display = "block";
+}
+
+/* CHATBOT */
+function sendMessage() {
+    let input = document.getElementById("userInput").value;
+    let box = document.getElementById("messages");
+
+    box.innerHTML += "<p><b>You:</b> " + input + "</p>";
+
+    let reply = "Try asking about books or coding!";
+
+    if(input.toLowerCase().includes("book")) {
+        reply = "Click Preview Book above 📘";
+    }
+    else if(input.toLowerCase().includes("buy")) {
+        reply = "Click 'Get Full Book' to proceed 💰";
+    }
+    else if(input.toLowerCase().includes("code")) {
+        reply = "Scroll down for coding practice 💻";
+    }
+
+    box.innerHTML += "<p><b>Bot:</b> " + reply + "</p>";
+}
+
+/* PAYMENT */
+function payNow() {
+    alert("Pay ₹50 via UPI: mnishanth8211-2@okhdfcbank OR GPay: 9025567423");
+
+    setTimeout(() => {
+        window.location.href = "fullbook.pdf";
+    }, 4000);
+}
+
+/* LINKS */
+function openSite(url) {
+    window.open(url, "_blank");
+}
+
+</script>
+
+</body>
+</html>
